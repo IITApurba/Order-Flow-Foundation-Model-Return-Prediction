@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+runs/
+data/raw/
+data/shards/
+*.ofms
+*.pt
+*.ofmsg
+.venv/
+.DS_Store

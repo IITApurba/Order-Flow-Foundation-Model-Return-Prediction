@@ -1,0 +1,36 @@
+# Small settings to walk through the pipeline on synthetic data on a laptop.
+run_dir: runs/smoke
+data:
+  shard_dir: data/shards/smoke
+  seq_len: 256
+  stride: 256
+  num_workers: 0
+teacher:
+  d_model: 64
+  n_layers: 2
+  use_cuda_kernels: false
+pretrain:
+  batch_size: 16
+  epochs: 1
+  warmup_steps: 20
+  log_every: 10
+  amp: false
+finetune:
+  batch_size: 16
+  epochs: 2
+  burn_in: 32
+  amp: false
+distill:
+  batch_size: 16
+  epochs: 2
+  seq_len: 512
+  burn_in: 64
+cv:
+  n_folds: 2
+  min_train_days: 4
+  valid_days: 2
+  test_days: 2
+baseline:
+  n_estimators: 200
+  min_data_in_leaf: 100
+  sample_every: 5

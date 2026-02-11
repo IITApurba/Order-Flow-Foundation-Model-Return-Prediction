@@ -1,0 +1,31 @@
+# Full-size run: ~10M parameter teacher, ~100K student. Needs a CUDA GPU.
+run_dir: runs/default
+seed: 42
+data:
+  raw_dir: data/raw
+  shard_dir: data/shards
+  horizon_seconds: 10.0
+  seq_len: 1024
+  stride: 512
+  num_workers: 8
+teacher:
+  d_model: 384
+  n_layers: 10
+  grad_checkpoint: true
+student:
+  d_embed: 64
+  d_hidden: 128
+  d_head: 128
+pretrain:
+  batch_size: 64
+  epochs: 3
+  lr: 6.0e-4
+finetune:
+  batch_size: 64
+  epochs: 4
+cv:
+  n_folds: 5
+  min_train_days: 20
+  test_days: 5
+  embargo_seconds: 60
+  unseen_fraction: 0.2
